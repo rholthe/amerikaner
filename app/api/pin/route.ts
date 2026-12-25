@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { hashPin, PIN_COOKIE } from "@/lib/pinHash";
+import { klientIp, sjekkPin, SPERRET_TEKST } from "@/lib/pinSperre";
 
 const ETT_AAR = 365 * 24 * 60 * 60;
 
@@ -11,11 +12,9 @@ export async function POST(req: Request) {
 
   const { pin: oppgitt } = (await req.json().catch(() => ({}))) as { pin?: string };
 
-  // Liten brems mot gjetting. Appen står bak et privat domene og en delt PIN,
-  // så dette er nok – men gratis er det også.
-  await new Promise((r) => setTimeout(r, 250));
-
-  if (oppgitt !== pin) {
+  const utfall = sjekkPin(oppgitt, pin, klientIp(req.headers));
+  if (utfall === "sperret") return NextResponse.json({ error: SPERRET_TEKST }, { status: 429 });
+  if (utfall === "feil") {
     return NextResponse.json({ error: "Feil PIN-kode" }, { status: 401 });
   }
 

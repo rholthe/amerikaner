@@ -595,6 +595,7 @@ er grønnere jo oftere paret kom i mål. De tomme rutene er halve poenget.
 | `AWS_REGION` | `eu-central-1` |
 | `JAMES_WAKE_WORDS` | Kommaseparert, f.eks. `hei james,hei sjeims,hei jems` |
 | `APP_PIN` | Felles PIN for skrivende sider og API-ruter |
+| `OKT_HEMMELIGHET` | Signerer PIN-cookien (`openssl rand -hex 32`). Byttes den, må alle taste PIN på nytt |
 
 ---
 

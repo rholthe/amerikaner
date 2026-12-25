@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { hentKveld } from "@/lib/kveld";
+import { klientIp, sjekkPin, SPERRET_TEKST } from "@/lib/pinSperre";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -23,9 +24,10 @@ export async function DELETE(req: Request, { params }: Ctx) {
   const rundeId = Number((await params).id);
   const { pin } = (await req.json().catch(() => ({}))) as { pin?: string };
 
-  // Samme brems mot gjetting som /api/pin.
-  await new Promise((r) => setTimeout(r, 250));
-  if (pin !== forventet) {
+  // Samme sperre mot gjetting som /api/pin.
+  const utfall = sjekkPin(pin, forventet, klientIp(req.headers));
+  if (utfall === "sperret") return NextResponse.json({ error: SPERRET_TEKST }, { status: 429 });
+  if (utfall === "feil") {
     return NextResponse.json({ error: "Feil PIN-kode" }, { status: 401 });
   }
 
