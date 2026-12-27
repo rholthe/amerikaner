@@ -126,7 +126,7 @@ er en advarsel, aldri en sperre – summen ser ulik ut ved 3 og ved 6 spillere.
 Samme stack som `pokergutta`, fordi delene vi trenger allerede finnes der og i
 `legeassist` og kan kopieres nesten uendret:
 
-- **Next.js 16** (App Router), TypeScript, **Node 22** (Prisma 7 krever det).
+- **Next.js 16** (App Router), TypeScript, **Node 24** (Prisma 7 krever minst 22).
   Middleware i `proxy.ts` i rotmappen (Next 16-konvensjon, *ikke*
   `middleware.ts`).
 - **Tailwind CSS 4**, mørkt tema med gull-aksent som pokergutta. Ingen
@@ -606,7 +606,7 @@ container, slik de andre appene på boksen gjør:
 
 ```bash
 cd ~/apps/amerikaner
-D="docker run --rm -u 1000:1000 -e HOME=/app -v $PWD:/app -w /app node:22-slim"
+D="docker run --rm -u 1000:1000 -e HOME=/app -v $PWD:/app -w /app node:24-slim"
 
 $D npm install
 $D npx prisma generate      # etter enhver endring i schema.prisma
@@ -624,8 +624,8 @@ eller `localhost`, så James må testes mot det ekte domenet.
 - **`prisma db push` har ingen `--skip-generate` i Prisma 7.** Flagget gjør at
   kommandoen skriver ut hjelpeteksten og går videre uten å røre databasen – uten
   feilkode. `deploy.sh` kaller den derfor uten flagg.
-- **Prisma 7 vil ha Node 22.** På Node 20 advarer `@prisma/streams-local`.
-  Både Dockerfile og utviklingskommandoene over bruker `node:22-slim`, og alle
+- **Prisma 7 vil ha Node 22 eller nyere (vi bruker 24).** På Node 20 advarer `@prisma/streams-local`.
+  Både Dockerfile og utviklingskommandoene over bruker `node:24-slim`, og alle
   tre byggestegene installerer `openssl` – uten den nekter Prisma å generere.
 - **ESLint-oppsettet fra `create-next-app` krasjer.** `FlatCompat` mot
   `eslint-config-next` 16 dør på en sirkulær referanse i react-konfigurasjonen.

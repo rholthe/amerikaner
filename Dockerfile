@@ -1,13 +1,13 @@
-# Prisma trenger openssl i alle tre stegene. Node 22 fordi Prisma 7 krever det
+# Prisma trenger openssl i alle tre stegene. Node 24 (Prisma 7 krever minst 22)
 # (@prisma/streams-local advarer på node 20).
-FROM node:22-slim AS deps
+FROM node:24-slim AS deps
 RUN apt-get update && apt-get install -y --no-install-recommends openssl \
  && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 
-FROM node:22-slim AS builder
+FROM node:24-slim AS builder
 RUN apt-get update && apt-get install -y --no-install-recommends openssl \
  && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
@@ -17,7 +17,7 @@ RUN npx prisma generate
 # next build leser ikke databasen, men Prisma-klienten må finnes for typene.
 RUN npm run build
 
-FROM node:22-slim AS runner
+FROM node:24-slim AS runner
 RUN apt-get update && apt-get install -y --no-install-recommends openssl \
  && rm -rf /var/lib/apt/lists/*
 ENV NODE_ENV=production
